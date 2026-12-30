@@ -77,8 +77,8 @@ Item {
     }
     function pedirPantalla() {
         guion = Guion.crear({
-            fase: function (f, quieta) { g.mostrar(false, f, quieta) },
-            entera: function (quieta) { g.mostrar(true, 0, quieta) },
+            fase: function (f, quieta) { g.mostrar(null, f, quieta) },
+            entera: function (n, quieta) { g.mostrar(Guion.TOMAS[n], 0, quieta) },
             decir: function (i) { g.plugin.decir(i) },
             esperar: function (ms) { tiempo.interval = ms; tiempo.restart() },
             alFinal: function () { return g.escena.enPausa() },
@@ -86,7 +86,8 @@ Item {
             terminar: function () { g.plugin.detener() }
         })
         placas = Guion.placas({ T: Tecnicas.T, CINTURONES: Tecnicas.CINTURONES, lista: Tecnicas.lista }, tecnica)
-        mostrar(false, 0, true)
+        escena.zoom = Guion.zoom(tecnica)
+        mostrar(null, 0, true)
         cartel = "Aceptá el cartel de Android para grabar la pantalla."
         // El video tiene la forma de la pantalla
         plugin.ancho = 1080
@@ -95,14 +96,17 @@ Item {
         plugin.kbps = 9000
         if (!plugin.iniciar(Tecnicas.T[tecnica][0])) fallar(plugin.error)
     }
-    function mostrar(entera, f, quieta) {
-        lenta = entera
+    // toma: una de TOMAS (guion.js), o null para una fase sola
+    function mostrar(toma, f, quieta) {
+        let entera = toma !== null
+        lenta = entera && toma.lenta
         escena.enderezar()
         escena.completa = entera
         escena.repite = !entera
         escena.quieta = quieta
         escena.mostrar(tecnica, f)
-        escena.girando = entera && !quieta ? Guion.giroPorSegundo(escena.peli.dura) : 0
+        if (entera && toma.altura > 0) escena.altura = toma.altura - escena.cam[1]
+        escena.girando = entera && !quieta ? Guion.giroPorSegundo(escena.peli.dura) * toma.giro : 0
         pasoFase(f)
     }
     Timer { id: tiempo; onTriggered: if (g.guion) g.guion.hecho("tiempo") }
@@ -111,7 +115,7 @@ Item {
         enabled: g.activo
         function onLlego() {
             if (!g.guion) return
-            if (g.lenta) g.escena.girando = 0
+            if (g.escena.completa) g.escena.girando = 0
             g.guion.hecho("movimiento")
         }
     }
@@ -135,6 +139,7 @@ Item {
         lenta = false
         cartel = ""
         escena.girando = 0
+        escena.zoom = 1
         escena.enderezar()
         escena.quieta = false
         escena.repite = true

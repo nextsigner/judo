@@ -57,14 +57,15 @@ Es una ayuda para repasar y no reemplaza a un profesor.
 Con una técnica abierta y el celular **en vertical**, **Ctrl + G** graba un video en `Descargas/<nombre de la técnica>.mp4`:
 
 1. Android pide permiso para grabar la pantalla, cada vez. Si deja elegir, hay que compartir la pantalla completa.
-2. Tres placas de letras blancas sobre negro: "Ricardo Martín Pizarro presenta" (5 segundos), "Técnica de Judo" (5) y el cinturón con el
-   nombre de la técnica (7).
+2. Tres placas de letras blancas sobre negro: "Ricardo Martín Pizarro presenta" (5 segundos), "Técnicas de Judo" (5) y el cinturón con
+   el nombre de la técnica (7).
 3. Dos segundos quieto, y la voz explica: presentación, kuzushi, tsukuri y kake, a velocidad normal.
-4. Avisa que sigue en cámara lenta y muestra la técnica entera mientras la cámara da una vuelta alrededor.
+4. "Volvemos a mostrar", y la técnica entera, tres veces: en cámara lenta mientras la cámara da una vuelta; otra vez lenta, girando un
+   30 % más rápido y desde arriba, a 45 grados; y por último a velocidad normal. Se ajusta en `TOMAS`, en `guion.js`.
 5. Tres segundos de pausa y el cierre, de 7 segundos: "Creado en Runik" y, al pie, "Buenos Aires Argentina 2027".
 
-Dura cerca de un minuto y medio, según la técnica. En horizontal no graba y avisa. Desde que se aprieta Ctrl + G se ve
-solo la escena, a pantalla completa, sin botones ni textos, y los toques no hacen nada; **Ctrl + G** o **Escape** cancelan sin guardar. Si ya había un video de esa técnica, lo reemplaza. Conviene activar
+Dura unos dos minutos, según la técnica. En horizontal no graba y avisa. Desde que se aprieta Ctrl + G se ve
+solo la escena, a pantalla completa y un 25 % más grande, sin botones ni textos, y los toques no hacen nada; **Ctrl + G** o **Escape** cancelan sin guardar. Si ya había un video de esa técnica, lo reemplaza. Conviene activar
 *No molestar*, para que no aparezcan notificaciones.
 
 La primera vez descarga [runik-stream-plugin](https://github.com/nextsigner/runik-stream-plugin), que tiene que ser la versión 1.1.0 o

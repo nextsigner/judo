@@ -21,6 +21,7 @@ Item {
     property bool quieta: false              // se queda en la primera pose
     property bool repite: true               // si no, se queda en la última
     property real girando: 0                 // la cámara gira sola: grados por segundo
+    property real zoom: 1                    // agranda la imagen sin mover la cámara
     signal llego()                           // terminó el movimiento
     function enPausa() { return !!peli && !quieta && reloj >= peli.dura + 0.5 * velocidad }
 
@@ -170,7 +171,7 @@ Item {
         }
         PerspectiveCamera {
             id: camara
-            fieldOfView: 34
+            fieldOfView: 2 * Math.atan(Math.tan(17 * Math.PI / 180) / e.zoom) * 180 / Math.PI
             clipNear: 20
             clipFar: 2500
             position: e.centro.plus(e.haciaCamara.times(e.distancia))
